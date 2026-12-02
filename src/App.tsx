@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion'
 import { Mail } from 'lucide-react'
 import { FaLinkedin } from 'react-icons/fa'
@@ -10,13 +10,7 @@ import Navbar from './components/NavBar'
 import { profile, projects } from './portfolio'
 
 function App() {
-  const [isDark, setIsDark] = useState(() => {
-    try {
-      return localStorage.getItem('portfolio-theme') === 'dark'
-    } catch {
-      return false
-    }
-  })
+  const [isDark, setIsDark] = useState(() => document.documentElement.dataset.theme === 'dark')
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 180, damping: 36, restDelta: 0.001 })
 
@@ -26,19 +20,21 @@ function App() {
     target?.scrollIntoView({ behavior: 'instant' })
   }, [])
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = isDark ? 'dark' : 'light'
+  function toggleTheme() {
+    const nextTheme = isDark ? 'light' : 'dark'
+    document.documentElement.dataset.theme = nextTheme
+    setIsDark(nextTheme === 'dark')
     try {
-      localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light')
+      localStorage.setItem('portfolio-theme', nextTheme)
     } catch {
       // The theme remains usable when browser storage is unavailable.
     }
-  }, [isDark])
+  }
 
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main">Skip to content</a>
-      <Navbar isDark={isDark} toggleTheme={() => setIsDark((value) => !value)} />
+      <Navbar isDark={isDark} toggleTheme={toggleTheme} />
       <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
       <main id="main" tabIndex={-1}>
         <Hero />

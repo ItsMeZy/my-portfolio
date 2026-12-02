@@ -17,7 +17,7 @@ export default function Hero() {
   const pointerY = useMotionValue(0)
   const x = useSpring(pointerX, { stiffness: 180, damping: 28 })
   const y = useSpring(pointerY, { stiffness: 180, damping: 28 })
-  const spotlight = useMotionTemplate`radial-gradient(220px circle at ${x}px ${y}px, #f4a38925, transparent)`
+  const spotlight = useMotionTemplate`radial-gradient(220px circle at ${x}px ${y}px, color-mix(in srgb, var(--accent) 13%, transparent), transparent)`
 
   return (
     <section id="top" className="hero">
