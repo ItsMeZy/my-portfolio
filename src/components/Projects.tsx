@@ -15,10 +15,9 @@ function ProjectArtwork({ feature }: { feature: 'photo-cull' | 'smart-pantry' })
   const isPhoto = feature === 'photo-cull'
 
   return (
-    <figure ref={artwork} className={`project-art ${isPhoto ? 'photo-art' : 'pantry-art'}`}>
+    <figure ref={artwork} className={`project-art ${isPhoto ? 'photo-art' : 'pantry-art'}`} aria-hidden="true">
       <motion.div
         className="project-art-motion"
-        aria-hidden="true"
         style={reduceMotion ? undefined : { y }}
         initial={reduceMotion ? false : { opacity: 0.75, clipPath: 'inset(9% 0% 9% 0%)' }}
         whileInView={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
@@ -41,12 +40,6 @@ function ProjectArtwork({ feature }: { feature: 'photo-cull' | 'smart-pantry' })
           </div>
         )}
       </motion.div>
-      {isPhoto ? (
-        <figcaption>
-          <span>RAW comparison study</span>
-          <a href="https://commons.wikimedia.org/wiki/File:Colonno_-_Vista_dal_Lago_di_Como.JPG">Lake Como · JmTVW</a>
-        </figcaption>
-      ) : <figcaption>Pantry workflow illustration</figcaption>}
     </figure>
   )
 }
@@ -102,6 +95,9 @@ export default function Projects() {
                       <a className="project-link" href={repository} aria-label={`View code on GitHub: ${title}`}>
                         <FaGithub size={18} aria-hidden="true" /> View on GitHub
                       </a>
+                    )}
+                    {feature === 'photo-cull' && (
+                      <a className="project-credit" href="https://commons.wikimedia.org/wiki/File:Colonno_-_Vista_dal_Lago_di_Como.JPG">Photo by JmTVW</a>
                     )}
                   </div>
                 </motion.article>
