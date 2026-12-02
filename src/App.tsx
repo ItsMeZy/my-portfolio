@@ -12,9 +12,9 @@ import { profile, projects } from './portfolio'
 function App() {
   const [isDark, setIsDark] = useState(() => {
     try {
-      return localStorage.getItem('portfolio-theme') !== 'light'
+      return localStorage.getItem('portfolio-theme') === 'dark'
     } catch {
-      return true
+      return false
     }
   })
   const { scrollYProgress } = useScroll()
@@ -42,8 +42,8 @@ function App() {
       <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <Experience />
         {projects.length > 0 && <Projects />}
+        <Experience />
         <About />
       </main>
       <footer id="contact" className="contact">

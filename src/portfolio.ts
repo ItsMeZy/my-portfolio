@@ -5,6 +5,7 @@ interface Project {
   description: string
   stack?: string[]
   repository?: string
+  feature?: 'photo-cull' | 'smart-pantry'
 }
 
 export const profile = {
@@ -49,19 +50,21 @@ export const skills = [
 
 export const projects: Project[] = [
   {
-    format: 'Web',
-    category: 'Self-hosted full-stack app',
-    title: 'Smart Pantry',
-    description: 'A pantry and meal planning app with a React dashboard and an Android client. Daily expiry checks flag ingredients to use soon, and AI-generated recipes account for what’s on hand, prep time, and nutrition goals.',
-    stack: ['ASP.NET Core 8', 'EF Core', 'PostgreSQL', 'React', 'TypeScript', 'Kotlin', 'Semantic Kernel', 'Docker'],
-  },
-  {
     format: 'Desktop',
     category: 'Windows desktop · Photography',
     title: 'Photo Cull',
-    description: 'A desktop app that helps photographers review RAW shoots offline. It groups similar frames, scores sharpness, exposure, and composition, and saves review decisions locally while preserving the original files.',
+    description: 'I built Photo Cull to spend less time sorting RAW shoots. It groups similar frames, scores sharpness and exposure, and saves my picks locally without altering the originals.',
     stack: ['Tauri v2', 'Rust', 'Python', 'React', 'TypeScript', 'Tailwind CSS'],
     repository: 'https://github.com/ItsMeZy/photo-cull',
+    feature: 'photo-cull',
+  },
+  {
+    format: 'Web',
+    category: 'Self-hosted web and Android app',
+    title: 'Smart Pantry',
+    description: 'I wanted a better answer to “what can I cook before this goes bad?” Smart Pantry checks expiry dates and suggests meals based on what’s on hand, how much time I have, and my nutrition goals.',
+    stack: ['ASP.NET Core 8', 'PostgreSQL', 'React', 'TypeScript', 'Kotlin', 'Semantic Kernel', 'Docker'],
+    feature: 'smart-pantry',
   },
   {
     format: 'Web',
@@ -90,7 +93,7 @@ export const projects: Project[] = [
     format: 'Web',
     category: 'Frontend',
     title: 'Personal Portfolio',
-    description: 'A React and TypeScript site featuring an interactive stack diagram, animated section navigation and a saved color theme.',
+    description: 'My portfolio, built with React and TypeScript. It includes a filterable project gallery, animated navigation, and a saved color theme.',
     stack: ['React', 'TypeScript', 'Framer Motion'],
     repository: 'https://github.com/ItsMeZy/my-portfolio',
   },

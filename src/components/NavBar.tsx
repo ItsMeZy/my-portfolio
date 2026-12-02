@@ -4,8 +4,8 @@ import { Moon, Sun } from 'lucide-react'
 import { profile, projects } from '../portfolio'
 
 const sections = [
-  { id: 'experience', label: 'Career' },
   ...(projects.length ? [{ id: 'projects', label: 'Work' }] : []),
+  { id: 'experience', label: 'Career' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ]
@@ -58,7 +58,7 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
     <header className="site-header">
       <div className="container header-inner">
         <a href="#top" className="wordmark" aria-label={`${profile.name} home`}>
-          <span className="monogram" aria-hidden="true">ZG</span>
+          <img className="monogram" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="40" height="40" />
           <span>{profile.name}</span>
         </a>
         <nav className="site-nav" aria-label="Main navigation">
