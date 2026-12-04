@@ -53,9 +53,15 @@ export default function Projects() {
     <section id="projects" className="section projects-section" aria-labelledby="projects-title">
       <div className="container">
         <div className="section-header projects-header">
-          <div>
-            <h2 id="projects-title">Selected work</h2>
-          </div>
+          <motion.h2
+            id="projects-title"
+            initial={reduceMotion ? false : { y: 14 }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: reduceMotion ? 0 : .45, ease: 'easeOut' }}
+          >
+            Selected work
+          </motion.h2>
           <div className="project-filters" role="group" aria-label="Filter projects">
             {formats.map((option) => (
               <button type="button" key={option} aria-pressed={format === option} onClick={() => setFormat(option)}>

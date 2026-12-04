@@ -1,3 +1,4 @@
+import EngineeringFocus from './EngineeringFocus'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Code2, Database, GraduationCap, Layers3, Workflow } from 'lucide-react'
 import { certification, education, experience, skills } from '../portfolio'
@@ -73,6 +74,7 @@ export default function Experience() {
             </ul>
           </article>
         </div>
+        <EngineeringFocus />
         <section className="technical-skills" aria-labelledby="skills-title">
           <h3 id="skills-title">Technical skills</h3>
           <dl className="skills-grid">

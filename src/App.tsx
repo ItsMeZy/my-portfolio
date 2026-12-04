@@ -38,8 +38,8 @@ function App() {
       <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
       <main id="main" tabIndex={-1}>
         <Hero />
-        {projects.length > 0 && <Projects />}
         <Experience />
+        {projects.length > 0 && <Projects />}
         <About />
       </main>
       <footer id="contact" className="contact">

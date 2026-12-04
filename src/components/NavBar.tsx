@@ -4,8 +4,8 @@ import { Moon, Sun } from 'lucide-react'
 import { profile, projects } from '../portfolio'
 
 const sections = [
-  ...(projects.length ? [{ id: 'projects', label: 'Work' }] : []),
   { id: 'experience', label: 'Career' },
+  ...(projects.length ? [{ id: 'projects', label: 'Work' }] : []),
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ]

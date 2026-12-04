@@ -16,11 +16,17 @@ export default function About() {
   return (
     <section id="about" className="section about-section">
       <div className="container about-layout">
-        <div className="section-header about-intro">
+        <motion.div
+          className="section-header about-intro"
+          initial={reduceMotion ? false : { y: 14 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: reduceMotion ? 0 : .45, ease: 'easeOut' }}
+        >
           <p className="eyebrow">About me</p>
           <h2>Beyond the code</h2>
           <p className="section-copy">Photography and cooking have both given me ideas for software I can use myself. Away from the screen, I spend most of my time training, playing basketball, or trying a new recipe.</p>
-        </div>
+        </motion.div>
         <ul className="interests">
           {interests.map(({ Icon, title, detail }, index) => (
             <motion.li
