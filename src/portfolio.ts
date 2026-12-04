@@ -28,7 +28,7 @@ export const education = {
   institution: 'SUPSI',
   fullName: 'University of Applied Sciences and Arts of Southern Switzerland',
   field: 'Computer Engineering',
-  masterPeriod: 'Sep 2019 – Present',
+  masterPeriod: 'Sep 2019 – Sep 2023',
   bachelorPeriod: 'Sep 2016 – Sep 2019',
   thesis: 'A blockchain-based training management system.',
   source: 'https://www.fuzzbug.com/teaching.php',
