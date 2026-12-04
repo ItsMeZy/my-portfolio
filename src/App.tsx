@@ -45,20 +45,20 @@ function App() {
       <footer id="contact" className="contact">
         <div className="container contact-inner">
           <div>
-            <p className="eyebrow">Contact</p>
-            <h2>Let’s connect.</h2>
+            <h2>Contact</h2>
+            <p>{profile.email}</p>
           </div>
           <div className="contact-actions">
             <a className="button button-primary" href={`mailto:${profile.email}`}>
               <Mail size={18} aria-hidden="true" /> Email me
             </a>
-            <a className="button button-secondary" href={profile.linkedin}>
+            <a className="text-link" href={profile.linkedin}>
               <FaLinkedin aria-hidden="true" /> LinkedIn
             </a>
           </div>
         </div>
         <div className="container footer-note">
-          <span>{profile.name} · Software Engineer</span>
+          <span>{profile.name}</span>
           <a href="#top">Back to top</a>
         </div>
       </footer>

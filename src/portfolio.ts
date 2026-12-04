@@ -10,13 +10,13 @@ interface Project {
 
 export const profile = {
   name: 'Zyril Errol Gatchalian',
-  location: 'Based in Como, Italy · Working in Switzerland',
+  location: 'Based in Como, Italy. Working in Switzerland.',
   email: 'zegerrol@gmail.com',
   linkedin: 'https://www.linkedin.com/in/zyril-errol-gatchalian-146473295/',
 }
 
 export const experience = {
-  company: 'Zucchetti · TCPOS',
+  company: 'Zucchetti / TCPOS',
   role: 'Junior Software Developer',
   periods: [
     { type: 'Full-time', start: '2023-06', startLabel: 'Jun 2023', end: null, endLabel: 'Present' },
@@ -51,7 +51,7 @@ export const skills = [
 export const projects: Project[] = [
   {
     format: 'Desktop',
-    category: 'Windows desktop · Photography',
+    category: 'Windows desktop for photographers',
     title: 'Photo Cull',
     description: 'I built Photo Cull to spend less time sorting RAW shoots. It groups similar frames, scores sharpness and exposure, and saves my picks locally without altering the originals.',
     stack: ['Tauri v2', 'Rust', 'Python', 'React', 'TypeScript', 'Tailwind CSS'],
