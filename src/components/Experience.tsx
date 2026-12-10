@@ -1,4 +1,5 @@
 import EngineeringFocus from './EngineeringFocus'
+import SectionHeading from './SectionHeading'
 import { motion, useReducedMotion } from 'framer-motion'
 import { certification, education, experience, skills } from '../portfolio'
 
@@ -16,7 +17,7 @@ export default function Experience() {
     <section id="experience" className="section experience-section" aria-labelledby="experience-title">
       <div className="container">
         <div className="section-header">
-          <h2 id="experience-title">Experience &amp; education</h2>
+          <SectionHeading id="experience-title">Experience &amp; education</SectionHeading>
         </div>
         <div className="career-grid">
           <article className="employment">

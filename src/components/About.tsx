@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import SectionHeading from './SectionHeading'
 
 const interests = [
   { title: 'Basketball & running', detail: 'I play league basketball around Como and Cantù as a guard or small forward. I’ve run the StraLugano 10 km and I’m training for a half marathon.' },
@@ -16,7 +17,7 @@ export default function About() {
     <section id="about" className="section about-section" aria-labelledby="about-title">
       <div className="container about-layout">
         <div className="section-header about-intro">
-          <h2 id="about-title">Beyond the code</h2>
+          <SectionHeading id="about-title">Beyond the code</SectionHeading>
           <p className="section-copy">Photography and cooking have both given me ideas for software I can use myself. Away from the screen, I spend most of my time training, playing basketball, or trying a new recipe.</p>
         </div>
         <motion.ul className="interests"

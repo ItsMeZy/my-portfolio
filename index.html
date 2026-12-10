@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -7,11 +7,12 @@
     <meta name="description" content="Zyril Errol Gatchalian, a software engineer based in Como and working in Switzerland. Explore his enterprise POS experience and personal software projects." />
     <script>
       try {
-        if (localStorage.getItem('portfolio-theme') === 'dark') {
-          document.documentElement.dataset.theme = 'dark'
+        const savedTheme = localStorage.getItem('portfolio-theme')
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme
         }
       } catch {
-        // Keep the default light theme if browser storage is unavailable.
+        // Keep the default theme if browser storage is unavailable.
       }
     </script>
     <title>Zyril Errol Gatchalian | Software Engineer</title>

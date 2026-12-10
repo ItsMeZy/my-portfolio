@@ -1,4 +1,4 @@
-interface Project {
+export interface Project {
   format: 'Web' | 'Desktop' | 'Research'
   category: string
   title: string
@@ -10,7 +10,8 @@ interface Project {
 
 export const profile = {
   name: 'Zyril Errol Gatchalian',
-  location: 'Based in Como, Italy. Working in Switzerland.',
+  location: 'Como, Italy · Working in Switzerland',
+  timeZone: 'Europe/Rome',
   email: 'zegerrol@gmail.com',
   linkedin: 'https://www.linkedin.com/in/zyril-errol-gatchalian-146473295/',
 }

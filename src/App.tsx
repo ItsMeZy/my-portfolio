@@ -1,12 +1,14 @@
 import { useLayoutEffect, useState } from 'react'
 import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion'
-import { Mail } from 'lucide-react'
+import { ArrowUp, Mail } from 'lucide-react'
 import { FaLinkedin } from 'react-icons/fa'
 import Hero from './components/Hero'
 import Experience from './components/Experience'
 import Projects from './components/Projects'
 import About from './components/About'
 import Navbar from './components/NavBar'
+import PageCursor from './components/PageCursor'
+import SectionHeading from './components/SectionHeading'
 import { profile, projects } from './portfolio'
 
 function App() {
@@ -35,6 +37,7 @@ function App() {
     <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main">Skip to content</a>
       <Navbar isDark={isDark} toggleTheme={toggleTheme} />
+      <PageCursor />
       <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
       <main id="main" tabIndex={-1}>
         <Hero />
@@ -42,24 +45,24 @@ function App() {
         {projects.length > 0 && <Projects />}
         <About />
       </main>
-      <footer id="contact" className="contact">
+      <footer id="contact" className="contact" aria-labelledby="contact-title">
         <div className="container contact-inner">
           <div>
-            <h2>Contact</h2>
-            <p>{profile.email}</p>
+            <SectionHeading id="contact-title">Let’s talk.</SectionHeading>
+            <p>Have a project, a role, or a question in mind?</p>
           </div>
           <div className="contact-actions">
             <a className="button button-primary" href={`mailto:${profile.email}`}>
-              <Mail size={18} aria-hidden="true" /> Email me
+              <Mail size={18} aria-hidden="true" /> {profile.email}
             </a>
-            <a className="text-link" href={profile.linkedin}>
+            <a className="button button-secondary" href={profile.linkedin}>
               <FaLinkedin aria-hidden="true" /> LinkedIn
             </a>
           </div>
         </div>
         <div className="container footer-note">
           <span>{profile.name}</span>
-          <a href="#top">Back to top</a>
+          <a className="text-link" href="#top">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
         </div>
       </footer>
     </MotionConfig>
