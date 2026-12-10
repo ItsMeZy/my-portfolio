@@ -32,7 +32,7 @@ La coppia di riferimento per futuri interventi è **Instrument Serif** per il no
 
 | Ruolo | Dimensione | Interlinea | Peso |
 | --- | --- | --- | --- |
-| H1, nome | 44–88 px | 1,0 | 400 |
+| H1, nome | 56–136 px | 1,02 | 400 |
 | H2, sezione | 32–56 px | 1,08 | 400 |
 | H3, progetto o blocco | 20–28 px | 1,2 | 600 |
 | Testo introduttivo | 18–22 px | 1,45 | 500 |
