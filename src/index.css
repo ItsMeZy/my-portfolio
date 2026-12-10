@@ -541,28 +541,17 @@ main:focus { outline: none; }
   .hero-action-arrow { transition: transform .18s ease; }
   .hero-actions a:is(:hover, :focus-visible) .hero-action-arrow { transform: translateY(.1875rem); }
   @keyframes hero-enter {
-    from { opacity: .68; transform: translateY(.75rem); }
+    from { opacity: var(--hero-entry-opacity, .68); transform: translateY(var(--hero-entry-distance, .75rem)); }
     to { opacity: 1; transform: translateY(0); }
   }
-}
-@media (width > 56rem) and (prefers-reduced-motion: no-preference) {
-  .hero-stack-inner {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    padding-block: .25rem;
-  }
-  .stack-toggle { display: grid; grid-column: 3; grid-row: 1; }
+  .stack-toggle { display: grid; }
   .stack-window {
-    grid-column: 2;
-    grid-row: 1;
     overflow: hidden;
     mask-image: linear-gradient(to right, transparent, #000 .75rem, #000 calc(100% - .75rem), transparent);
   }
-  .stack-track { display: flex; animation: stack-scroll 20s linear infinite; }
-  .stack-toggle[aria-pressed="true"] ~ .stack-window .stack-track,
-  .stack-window:hover .stack-track { animation-play-state: paused; }
-  .stack-track ul {
+  .stack-track { display: flex; animation: stack-scroll var(--stack-duration, 20s) linear infinite; }
+  .stack-toggle[aria-pressed="true"] ~ .stack-window .stack-track { animation-play-state: paused; }
+  .hero-stack .stack-track ul {
     flex: 0 0 100%;
     display: flex;
     flex-wrap: nowrap;
@@ -587,8 +576,47 @@ main:focus { outline: none; }
     border-radius: 50%;
     background: var(--control-line);
   }
-  @keyframes stack-scroll { to { transform: translateX(-100%); } }
+  @keyframes stack-scroll { to { transform: translateX(var(--stack-distance, -100%)); } }
 }
+@media (width > 56rem) and (prefers-reduced-motion: no-preference) {
+  .hero-stack-inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    padding-block: .25rem;
+  }
+  .stack-toggle { grid-column: 3; grid-row: 1; }
+  .stack-window { grid-column: 2; grid-row: 1; }
+  .stack-window:hover .stack-track { animation-play-state: paused; }
+}
+@media (max-width: 56rem) and (prefers-reduced-motion: no-preference) {
+  .hero-inner { --hero-entry-opacity: .45; --hero-entry-distance: 1.25rem; }
+  .hero-stack-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "label pause" "technologies pause";
+    align-items: center;
+    gap: .125rem .75rem;
+    padding-block: .5rem;
+  }
+  .hero-stack-inner > span { grid-area: label; }
+  .stack-toggle { grid-area: pause; }
+  .stack-window { grid-area: technologies; }
+  .stack-track { --stack-duration: 14s; --stack-distance: -50%; width: max-content; }
+  .hero-stack .stack-track ul { flex: 0 0 auto; min-width: calc(100vw - 2 * var(--gutter) - 3.5rem); }
+  .stack-track li, .stack-track li + li { padding-inline: .75rem; }
+  [data-mobile-reveal="active"]:focus-within { opacity: 1 !important; transform: none !important; }
+  .site-header[data-menu-open="true"] .site-nav,
+  .project-disclosure[open] .project-expanded,
+  .project-disclosure[open] + .project-art {
+    animation: mobile-panel-enter .24s cubic-bezier(.2, .75, .25, 1) both;
+  }
+  @keyframes mobile-panel-enter {
+    from { opacity: .55; transform: translateY(-.5rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+[data-mobile-reveal="static"] { opacity: 1 !important; transform: none !important; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .hero-dots {
     position: absolute;

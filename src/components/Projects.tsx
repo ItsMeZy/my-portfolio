@@ -5,6 +5,7 @@ import { FaGithub } from 'react-icons/fa'
 import colonno from '../assets/colonno.jpg'
 import { projects, type Project } from '../portfolio'
 import SectionHeading from './SectionHeading'
+import { useMobileReveal } from './useMobileReveal'
 
 const formats = ['All', 'Web', 'Desktop', 'Research'] as const
 
@@ -55,6 +56,7 @@ function ProjectDescription({ title, description, stack, repository, feature }: 
 
 export default function Projects() {
   const reduceMotion = useReducedMotion()
+  const reveal = useMobileReveal()
   const [format, setFormat] = useState<(typeof formats)[number]>('All')
   const visibleProjects = format === 'All' ? projects : projects.filter((project) => project.format === format)
 
@@ -63,7 +65,7 @@ export default function Projects() {
       <div className="container">
         <div className="section-header projects-header">
           <SectionHeading id="projects-title">Selected work</SectionHeading>
-          <div className="project-filters" role="group" aria-label="Filter projects">
+          <motion.div className="project-filters" role="group" aria-label="Filter projects" {...reveal}>
             {formats.map((option) => (
               <button type="button" key={option} aria-pressed={format === option} onClick={() => setFormat(option)}>
                 {format === option && (
@@ -72,7 +74,7 @@ export default function Projects() {
                 <span>{option}</span>
               </button>
             ))}
-          </div>
+          </motion.div>
         </div>
         <p className="visually-hidden" role="status">{visibleProjects.length} {visibleProjects.length === 1 ? 'project' : 'projects'} shown</p>
         <div className="project-grid">
@@ -91,9 +93,9 @@ export default function Projects() {
                 {project.feature ? (
                   <>
                     <details className="project-disclosure">
-                      <summary className="project-summary">
+                      <motion.summary className="project-summary" {...reveal}>
                         <h3><span>{project.title}</span><ChevronDown className="project-chevron" size={22} aria-hidden="true" /></h3>
-                      </summary>
+                      </motion.summary>
                       <div className="project-expanded">
                         <p className="project-category">{project.category}</p>
                         <ProjectDescription {...project} />
@@ -102,13 +104,13 @@ export default function Projects() {
                     <ProjectArtwork feature={project.feature} />
                   </>
                 ) : (
-                  <div className="project-body">
+                  <motion.div className="project-body" {...reveal}>
                     <div className="project-heading">
                       <h3>{project.title}</h3>
                       <p className="project-category">{project.category}</p>
                     </div>
                     <ProjectDescription {...project} />
-                  </div>
+                  </motion.div>
                 )}
               </motion.article>
             ))}

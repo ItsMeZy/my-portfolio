@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import SectionHeading from './SectionHeading'
+import { useMobileReveal } from './useMobileReveal'
 
 const interests = [
   { title: 'Basketball & running', detail: 'I play league basketball around Como and Cantù as a guard or small forward. I’ve run the StraLugano 10 km and I’m training for a half marathon.' },
@@ -12,25 +13,26 @@ const interests = [
 
 export default function About() {
   const reduceMotion = useReducedMotion()
+  const reveal = useMobileReveal()
 
   return (
     <section id="about" className="section about-section" aria-labelledby="about-title">
       <div className="container about-layout">
         <div className="section-header about-intro">
           <SectionHeading id="about-title">Beyond the code</SectionHeading>
-          <p className="section-copy">Photography and cooking have both given me ideas for software I can use myself. Away from the screen, I spend most of my time training, playing basketball, or trying a new recipe.</p>
+          <motion.p className="section-copy" {...reveal}>Photography and cooking have both given me ideas for software I can use myself. Away from the screen, I spend most of my time training, playing basketball, or trying a new recipe.</motion.p>
         </div>
         <motion.ul className="interests"
-          initial={reduceMotion ? false : { opacity: .85 }}
+          initial={reduceMotion || reveal['data-mobile-reveal'] === 'active' ? false : { opacity: .85 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: .2 }}
           transition={{ duration: reduceMotion ? 0 : .24 }}
         >
           {interests.map(({ title, detail }) => (
-            <li key={title}>
+            <motion.li key={title} {...reveal}>
               <h3>{title}</h3>
               <p>{detail}</p>
-            </li>
+            </motion.li>
           ))}
         </motion.ul>
       </div>

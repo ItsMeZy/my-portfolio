@@ -2,6 +2,7 @@ import EngineeringFocus from './EngineeringFocus'
 import SectionHeading from './SectionHeading'
 import { motion, useReducedMotion } from 'framer-motion'
 import { certification, education, experience, skills } from '../portfolio'
+import { useMobileReveal } from './useMobileReveal'
 
 const areas = [
   { title: 'Enterprise POS & web applications', text: 'Build and maintain POS software and React back-office interfaces for retail and hospitality workflows.' },
@@ -12,6 +13,7 @@ const areas = [
 
 export default function Experience() {
   const reduceMotion = useReducedMotion()
+  const reveal = useMobileReveal()
 
   return (
     <section id="experience" className="section experience-section" aria-labelledby="experience-title">
@@ -21,16 +23,16 @@ export default function Experience() {
         </div>
         <div className="career-grid">
           <article className="employment">
-            <div className="experience-role">
+            <motion.div className="experience-role" {...reveal}>
               <h3>{experience.role}</h3>
               <p>{experience.company}</p>
-            </div>
+            </motion.div>
             <ul className="career-periods" aria-label="Employment history">
               {experience.periods.map(({ type, start, startLabel, end, endLabel }) => (
-                <li key={type}>
+                <motion.li key={type} {...reveal}>
                   <h4>{type}</h4>
                   <p><time dateTime={start}>{startLabel}</time> – {end ? <time dateTime={end}>{endLabel}</time> : endLabel}</p>
-                </li>
+                </motion.li>
               ))}
             </ul>
             <motion.ul className="experience-areas" initial={reduceMotion ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={{
@@ -46,7 +48,7 @@ export default function Experience() {
               ))}
             </motion.ul>
           </article>
-          <article className="education">
+          <motion.article className="education" {...reveal}>
             <h3>{education.field}</h3>
             <p className="education-institution">{education.institution} <span>{education.fullName}</span></p>
             <ul className="education-records">
@@ -64,21 +66,21 @@ export default function Experience() {
                 <p>{certification.issuer}<time className="record-detail" dateTime={certification.date}>{certification.dateLabel}</time></p>
               </li>
             </ul>
-          </article>
+          </motion.article>
         </div>
         <EngineeringFocus />
         <section className="technical-skills" aria-labelledby="skills-title">
           <h3 id="skills-title">Technical skills</h3>
           <dl className="skills-grid">
             {skills.map(({ title, tools }) => (
-              <div className="skill-group" key={title}>
+              <motion.div className="skill-group" key={title} {...reveal}>
                 <dt>{title}</dt>
                 <dd>
                   <ul className="tags">
                     {tools.map((tool) => <li key={tool}>{tool}</li>)}
                   </ul>
                 </dd>
-              </div>
+              </motion.div>
             ))}
           </dl>
         </section>

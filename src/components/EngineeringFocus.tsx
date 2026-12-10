@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { Braces, Database, Layers3 } from 'lucide-react'
+import { useMobileReveal } from './useMobileReveal'
 
 const disciplines = [
   { label: 'Backend', Icon: Braces, title: 'Services & identity', copy: 'I build C# services for point-of-sale workflows, including reporting and authentication.', tools: ['C#', '.NET', 'OpenIddict'] },
@@ -10,10 +12,11 @@ const disciplines = [
 
 export default function EngineeringFocus() {
   const [active, setActive] = useState(0)
+  const reveal = useMobileReveal()
   const discipline = disciplines[active]
 
   return (
-    <section className="engineering-panel" aria-labelledby="engineering-title">
+    <motion.section className="engineering-panel" aria-labelledby="engineering-title" {...reveal}>
       <div>
         <h3 id="engineering-title">Engineering focus</h3>
         <div className="discipline-controls" role="group" aria-label="Engineering areas">
@@ -31,6 +34,6 @@ export default function EngineeringFocus() {
           {discipline.tools.map((tool) => <li key={tool}>{tool}</li>)}
         </ul>
       </div>
-    </section>
+    </motion.section>
   )
 }

@@ -9,10 +9,12 @@ import About from './components/About'
 import Navbar from './components/NavBar'
 import PageCursor from './components/PageCursor'
 import SectionHeading from './components/SectionHeading'
+import { useMobileReveal } from './components/useMobileReveal'
 import { profile, projects } from './portfolio'
 
 function App() {
   const [isDark, setIsDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+  const reveal = useMobileReveal()
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 180, damping: 36, restDelta: 0.001 })
 
@@ -51,14 +53,14 @@ function App() {
             <SectionHeading id="contact-title">Let’s talk.</SectionHeading>
             <p>Have a project, a role, or a question in mind?</p>
           </div>
-          <div className="contact-actions">
+          <motion.div className="contact-actions" {...reveal}>
             <a className="button button-primary" href={`mailto:${profile.email}`}>
               <Mail size={18} aria-hidden="true" /> {profile.email}
             </a>
             <a className="button button-secondary" href={profile.linkedin}>
               <FaLinkedin aria-hidden="true" /> LinkedIn
             </a>
-          </div>
+          </motion.div>
         </div>
         <div className="container footer-note">
           <span>{profile.name}</span>
